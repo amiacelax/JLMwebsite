@@ -52,239 +52,212 @@
       width: 8.5in;
       height: 11in;
       margin: 14px auto;
-      padding: 0.34in 0.38in 0.3in;
+      padding: 0.22in 0.24in 0.18in;
       background: var(--paper);
       box-shadow: 0 12px 36px rgba(26, 39, 68, 0.16);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      gap: 8px;
     }
 
-    .band {
-      height: 8px;
-      border-radius: 99px;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, var(--orange), var(--green) 55%, var(--blue));
-    }
-
-    .top {
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .hero {
-      width: 100%;
-      height: 1.7in;
-      object-fit: contain;
-      background: #fff8ee;
-      border-radius: 16px;
-    }
-    h1 {
-      margin: 0;
-      font-size: 28px;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-    .jp {
-      margin: 0 0 2px;
-      font-size: 15px;
-      font-weight: 800;
-    }
-    .kicker { margin: 4px 0 0; font-size: 15px; font-weight: 800; color: #3d4d68; }
-
-    h2 {
-      margin: 0 0 6px;
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .morning {
-      background: #fff3f1;
-      border-radius: 16px;
-      padding: 8px 10px 8px;
+    .main {
       flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.42fr 0.9fr;
+      gap: 8px;
+    }
+
+    .morning, .night, .play {
+      min-height: 0;
       display: flex;
       flex-direction: column;
+      border-radius: 14px;
+      padding: 7px 8px 8px;
     }
+    .morning { background: #fff3f1; }
+    .night { background: #eef8fc; }
     .play {
       background: #f3fff6;
       border: 3px solid var(--green);
-      border-radius: 16px;
-      padding: 8px 10px 10px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .night {
-      background: #eef8fc;
-      border-radius: 16px;
-      padding: 8px 10px 10px;
-      margin-top: 10px;
-      flex: 1.15;
-      display: flex;
-      flex-direction: column;
+      flex: 0 0 2.05in;
     }
 
-    .step {
-      display: grid;
-      grid-template-columns: 2.05in 1fr;
-      gap: 12px;
-      align-items: center;
-      background: white;
-      border-radius: 14px;
-      padding: 5px 10px 5px 5px;
-      margin-bottom: 7px;
-      flex: 1;
+    h2 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      flex: none;
     }
-    .step:last-child { margin-bottom: 0; }
-    .step img {
-      width: 2.05in;
-      height: 1.48in;
-      object-fit: contain;
+
+    .steps {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+    }
+    .night-steps {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rules {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .step, .nstep, .rule {
+      margin: 0;
+      min-height: 0;
+      background: white;
       border-radius: 12px;
+      padding: 5px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .nstep { flex: 1; }
+
+    .pics {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+    }
+    .step img, .nstep img, .rule img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: contain;
+      border-radius: 8px;
       background: #fffdf8;
     }
-    .step p { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 800; }
+    .pics img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fffdf8;
+    }
+
+    .step p, .nstep p, .rule figcaption {
+      margin: 3px 0 0;
+      font-size: 13px;
+      line-height: 1.15;
+      font-weight: 800;
+      flex: none;
+    }
+    .rule figcaption { font-size: 12.5px; }
+
     .num {
       display: inline-grid;
       place-items: center;
-      width: 22px;
-      height: 22px;
-      margin-right: 4px;
+      width: 18px;
+      height: 18px;
+      margin-right: 3px;
       border-radius: 50%;
       background: var(--orange);
       color: white;
-      font-size: 13px;
+      font-size: 11px;
+      vertical-align: -1px;
     }
     .night .num { background: var(--navy); }
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      flex: 1;
-    }
-    .card {
-      margin: 0;
-      background: white;
-      border-radius: 14px;
-      padding: 6px 6px 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-    }
-    .card img {
-      width: 100%;
-      flex: 1;
-      min-height: 2.15in;
-      object-fit: contain;
-      border-radius: 10px;
-      background: #fffdf8;
-    }
-    .card figcaption {
-      margin-top: 4px;
-      font-size: 14px;
-      line-height: 1.2;
-      font-weight: 800;
-    }
 
-    @page { size: letter; margin: 0.28in; }
+    @page { size: letter; margin: 0.22in; }
 
     @media print {
       body { background: white; }
       .toolbar { display: none !important; }
       .sheet {
         width: auto;
-        height: 10.38in;
+        height: 10.5in;
         margin: 0;
         padding: 0;
         box-shadow: none;
         overflow: hidden;
-        break-after: page;
-        page-break-inside: avoid;
+        break-after: avoid;
+        page-break-after: avoid;
       }
-      .sheet:last-child { break-after: auto; }
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <span>Two pages.</span>
+    <span>One page.</span>
     <button type="button" onclick="window.print()">Print</button>
   </div>
 
   <article class="sheet">
-    <div class="band"></div>
-    <header class="top">
-      <img class="hero" src="skink-care/hero.jpg?v=2" alt="ヒガシニホントカゲ, a grown striped skink">
-      <div>
-        <p class="jp">ヒガシニホントカゲ</p>
-        <h1>Skink care</h1>
-        <p class="kicker">My jobs every day</p>
-      </div>
-    </header>
+    <div class="main">
+      <section class="morning">
+        <h2>Morning</h2>
+        <div class="steps">
+          <div class="step">
+            <img src="skink-care/light.jpg?v=2" alt="Gentle hands putting the lamp on her tank">
+            <p><span class="num">1</span>Turn the light on. Be very gentle. It is very fragile.</p>
+          </div>
+          <div class="step">
+            <img src="skink-care/cricket.jpg?v=2" alt="One cricket in her tank">
+            <p><span class="num">2</span>No crickets in her cage? Put one cricket in.</p>
+          </div>
+          <div class="step">
+            <img src="skink-care/cabbage.jpg?v=2" alt="A small piece of cabbage in the cricket box">
+            <p><span class="num">3</span>Give the crickets a small piece of cabbage in their cage.</p>
+          </div>
+          <div class="step">
+            <div class="pics">
+              <img src="skink-care/water.jpg?v=2" alt="A water dish on dry sand next to the skink">
+              <img src="skink-care/palm.jpg?v=2" alt="The skink resting on an open palm">
+            </div>
+            <p><span class="num">4</span>Make sure she has enough water. You can play with her now.</p>
+          </div>
+        </div>
+      </section>
 
-    <section class="morning">
-      <h2>Morning</h2>
-      <div class="step">
-        <img src="skink-care/light.jpg?v=2" alt="Gentle hands putting the lamp on her tank">
-        <p><span class="num">1</span>Turn the light on. Be very gentle. It is very fragile.</p>
-      </div>
-      <div class="step">
-        <img src="skink-care/cricket.jpg?v=2" alt="One cricket in her tank">
-        <p><span class="num">2</span>No crickets in her cage? Put one cricket in.</p>
-      </div>
-      <div class="step">
-        <img src="skink-care/cabbage.jpg?v=2" alt="A small piece of cabbage in the cricket box">
-        <p><span class="num">3</span>Give the crickets a small piece of cabbage in their cage.</p>
-      </div>
-      <div class="step">
-        <img src="skink-care/water.jpg?v=2" alt="A water dish on dry sand next to the skink">
-        <p><span class="num">4</span>Make sure she has enough water.</p>
-      </div>
-      <div class="step">
-        <img src="skink-care/palm.jpg?v=2" alt="The skink resting on an open palm">
-        <p><span class="num">5</span>You can play with her now.</p>
-      </div>
-    </section>
-  </article>
+      <section class="night">
+        <h2>When it is dark outside</h2>
+        <div class="night-steps">
+          <div class="nstep">
+            <img src="skink-care/night.jpg?v=2" alt="Adding one cricket at night">
+            <p><span class="num">1</span>Check her cage. No crickets? Add one.</p>
+          </div>
+          <div class="nstep">
+            <img src="skink-care/play-night.jpg?v=2" alt="Playing with her again under a moon">
+            <p><span class="num">2</span>You can play with her one more time.</p>
+          </div>
+          <div class="nstep">
+            <img src="skink-care/light-off.jpg?v=2" alt="Skink back in the tank and the lamp off">
+            <p><span class="num">3</span>Put her back in. Turn the light off. Gentle.</p>
+          </div>
+        </div>
+      </section>
+    </div>
 
-  <article class="sheet">
-    <div class="band"></div>
     <section class="play">
       <h2>When you play</h2>
-      <div class="cards">
-        <figure class="card">
+      <div class="rules">
+        <figure class="rule">
           <img src="skink-care/palm.jpg?v=2" alt="Hold her on an open palm">
           <figcaption>Hold her with an open palm.</figcaption>
         </figure>
-        <figure class="card">
+        <figure class="rule">
           <img src="skink-care/no-tail.jpg?v=2" alt="Do not grab her tail">
           <figcaption>Do not grab her by the tail.</figcaption>
         </figure>
-        <figure class="card">
+        <figure class="rule">
           <img src="skink-care/no-ground.jpg?v=2" alt="Do not let her run on the floor">
           <figcaption>Do not let her run around on the ground.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="night">
-      <h2>When it is dark outside</h2>
-      <div class="cards">
-        <figure class="card">
-          <img src="skink-care/night.jpg?v=2" alt="Adding one cricket at night">
-          <figcaption><span class="num">1</span>Check her cage. No crickets? Add one.</figcaption>
-        </figure>
-        <figure class="card">
-          <img src="skink-care/play-night.jpg?v=2" alt="Playing with her again under a moon">
-          <figcaption><span class="num">2</span>You can play with her one more time.</figcaption>
-        </figure>
-        <figure class="card">
-          <img src="skink-care/light-off.jpg?v=2" alt="Skink back in the tank and the lamp off">
-          <figcaption><span class="num">3</span>Put her back in. Turn the light off. Gentle.</figcaption>
         </figure>
       </div>
     </section>
