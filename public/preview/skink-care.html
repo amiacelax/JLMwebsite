@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Skink care — daily jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1a2744;
+      --orange: #e85545;
+      --blue: #67c4eb;
+      --green: #4ade80;
+      --paper: #fffdf8;
+      --ink: #1a2744;
+    }
+
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", "Trebuchet MS", "Segoe UI", "Liberation Sans", sans-serif;
+      color: var(--ink);
+      background: #d5e2ee;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 16px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--navy);
+      font-size: 14px;
+    }
+
+    .toolbar button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--orange);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      padding: 0.55rem 1.1rem;
+      cursor: pointer;
+    }
+
+    .toolbar button:focus-visible {
+      outline: 3px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    .sheet {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 14px auto 28px;
+      padding: 0.42in 0.48in 0.4in;
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(26, 39, 68, 0.16);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .band {
+      height: 8px;
+      border-radius: 99px;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, var(--orange), var(--green) 55%, var(--blue));
+    }
+
+    .inner {
+      padding: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .skink-badge {
+      width: 92px;
+      height: 78px;
+      flex: 0 0 auto;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .kicker {
+      margin: 4px 0 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #3d4d68;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+    }
+
+    h2 svg { width: 22px; height: 22px; flex: 0 0 auto; }
+
+    .morning h2,
+    .night h2,
+    .play h2 { color: var(--navy); }
+
+    .block {
+      border-radius: 14px;
+      padding: 10px 12px 6px;
+    }
+
+    .morning { background: #fff3f1; }
+    .night { background: #eef8fc; margin-top: 10px; }
+
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    li {
+      display: grid;
+      grid-template-columns: 18px 30px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 8px 2px 9px;
+      border-top: 1px solid rgba(26, 39, 68, 0.08);
+    }
+
+    li:first-child { border-top: 0; }
+
+    .box {
+      width: 15px;
+      height: 15px;
+      margin-top: 3px;
+      border: 2px solid var(--navy);
+      border-radius: 3px;
+      background: white;
+    }
+
+    .num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: white;
+      background: var(--orange);
+    }
+
+    .night .num { background: var(--navy); }
+
+    .job {
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 700;
+      padding-top: 2px;
+    }
+
+    .job strong {
+      font-weight: 800;
+    }
+
+    .hint {
+      display: block;
+      margin-top: 1px;
+      font-weight: 700;
+      color: #3d4d68;
+    }
+
+    .play {
+      margin-top: 10px;
+      border: 3px solid var(--green);
+      border-radius: 14px;
+      padding: 8px 10px 10px;
+      background: #f3fff6;
+    }
+
+    .play h2 { margin-bottom: 6px; }
+
+    .play h2 svg path { stroke: var(--navy); }
+
+    .rules {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rule {
+      background: white;
+      border-radius: 12px;
+      padding: 8px 8px 10px;
+      text-align: center;
+      min-height: 118px;
+    }
+
+    .rule svg {
+      width: 54px;
+      height: 46px;
+      display: block;
+      margin: 0 auto 4px;
+    }
+
+    .rule p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    @page { size: letter; margin: 0.42in; }
+
+    @media print {
+      body { background: white; }
+      .toolbar { display: none !important; }
+      .sheet {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        display: block;
+      }
+      .inner {
+        min-height: 9.55in;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>One page. Tick the boxes with a pencil.</span>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+
+  <article class="sheet">
+    <div class="band"></div>
+    <div class="inner">
+      <header class="top">
+        <svg class="skink-badge" viewBox="0 0 160 120" aria-hidden="true">
+          <ellipse cx="78" cy="108" rx="48" ry="6" fill="#1a2744" opacity="0.08"/>
+          <path d="M112 62 C136 66 152 52 158 36" fill="none" stroke="#4ade80" stroke-width="9" stroke-linecap="round"/>
+          <path d="M100 74 l10 18 M114 74 l14 12" fill="none" stroke="#1a2744" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="88" cy="62" rx="38" ry="20" fill="#4ade80"/>
+          <ellipse cx="92" cy="68" rx="22" ry="8" fill="#ffffff" opacity="0.35"/>
+          <path d="M64 76 l-8 18 M76 80 l2 18" fill="none" stroke="#1a2744" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="46" cy="56" rx="24" ry="17" fill="#4ade80"/>
+          <circle cx="36" cy="52" r="3.4" fill="#1a2744"/>
+          <circle cx="37.2" cy="50.8" r="1.1" fill="#ffffff"/>
+          <path d="M32 62 q8 6 15 -1" fill="none" stroke="#1a2744" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="80" cy="54" r="3.2" fill="#1a2744" opacity="0.2"/>
+          <circle cx="96" cy="50" r="2.5" fill="#1a2744" opacity="0.16"/>
+          <circle cx="104" cy="62" r="2.2" fill="#1a2744" opacity="0.14"/>
+        </svg>
+        <div>
+          <h1>Skink care</h1>
+          <p class="kicker">My jobs every day</p>
+        </div>
+      </header>
+
+      <section class="block morning">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" fill="#e85545"/>
+            <g stroke="#e85545" stroke-width="2" stroke-linecap="round">
+              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+            </g>
+          </svg>
+          Morning
+        </h2>
+        <ol>
+          <li>
+            <span class="box"></span>
+            <span class="num">1</span>
+            <span class="job"><strong>Turn the light on.</strong>
+              <span class="hint">Be very gentle when you put it on or take it off. It is very fragile.</span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span class="num">2</span>
+            <span class="job"><strong>Look in her cage.</strong>
+              <span class="hint">No crickets? Put one cricket in.</span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span class="num">3</span>
+            <span class="job"><strong>Feed the crickets.</strong>
+              <span class="hint">Give them a small piece of cabbage in the cricket cage.</span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span class="num">4</span>
+            <span class="job"><strong>Check her water.</strong>
+              <span class="hint">Make sure she has enough.</span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span class="num">5</span>
+            <span class="job"><strong>You can play with her now.</strong></span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="play">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 11 V6.5a1.4 1.4 0 0 1 2.8 0V11" fill="none" stroke="#1a2744" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10.8 10.2 V5.2a1.4 1.4 0 0 1 2.8 0v6" fill="none" stroke="#1a2744" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M13.6 10.4 V6.4a1.4 1.4 0 0 1 2.8 0V13" fill="none" stroke="#1a2744" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M7.2 12.2 V9.2a1.3 1.3 0 0 0-2.6.2c0 2.2.6 4.2 2.2 6.2 1.4 1.7 3.2 2.6 5.6 2.6h2.2c2.4 0 4.4-1.8 4.4-4.2v-3.2a1.3 1.3 0 0 0-2.6 0" fill="none" stroke="#1a2744" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          When you play
+        </h2>
+        <div class="rules">
+          <div class="rule">
+            <svg viewBox="0 0 64 52" aria-hidden="true">
+              <rect x="17" y="6" width="8" height="24" rx="4" fill="#e85545"/>
+              <rect x="27" y="3" width="8" height="26" rx="4" fill="#e85545"/>
+              <rect x="37" y="6" width="8" height="24" rx="4" fill="#e85545"/>
+              <rect x="47" y="11" width="8" height="19" rx="4" fill="#e85545"/>
+              <rect x="15" y="22" width="42" height="24" rx="12" fill="#e85545"/>
+              <ellipse cx="12" cy="32" rx="9" ry="5.5" transform="rotate(-55 12 32)" fill="#e85545"/>
+            </svg>
+            <p>Hold her with an open palm.</p>
+          </div>
+          <div class="rule">
+            <svg viewBox="0 0 64 52" aria-hidden="true">
+              <path d="M8 36 C22 40 36 32 56 16" fill="none" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
+              <path d="M18 14 L46 40 M46 14 L18 40" stroke="#e85545" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+            <p>Do not grab her by the tail.</p>
+          </div>
+          <div class="rule">
+            <svg viewBox="0 0 64 52" aria-hidden="true">
+              <rect x="6" y="38" width="52" height="8" rx="2" fill="#ffffff" stroke="#1a2744" stroke-width="1.8"/>
+              <ellipse cx="30" cy="30" rx="10" ry="4" fill="#4ade80"/>
+              <circle cx="22" cy="29" r="3.2" fill="#4ade80"/>
+              <path d="M18 10 L46 34 M46 10 L18 34" stroke="#e85545" stroke-width="3.2" stroke-linecap="round"/>
+            </svg>
+            <p>Do not let her run around on the ground.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block night">
+        <h2>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 3.2A8.2 8.2 0 1 0 20.8 14 6.4 6.4 0 0 1 15 3.2z" fill="#67c4eb"/>
+          </svg>
+          When it is dark outside
+        </h2>
+        <ol>
+          <li>
+            <span class="box"></span>
+            <span class="num">1</span>
+            <span class="job"><strong>Check her cage again.</strong>
+              <span class="hint">No crickets? Add one cricket.</span>
+            </span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span class="num">2</span>
+            <span class="job"><strong>You can play with her one more time.</strong></span>
+          </li>
+          <li>
+            <span class="box"></span>
+            <span class="num">3</span>
+            <span class="job"><strong>Put her back in. Turn the light off.</strong>
+              <span class="hint">Be very gentle. The light is very fragile.</span>
+            </span>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </article>
+</body>
+</html>
