@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Skink care — daily jobs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1a2744;
+      --orange: #e85545;
+      --blue: #67c4eb;
+      --green: #4ade80;
+      --paper: #fffdf8;
+    }
+
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--navy);
+      background: #d5e2ee;
+    }
+
+    .toolbar {
+      max-width: 8.5in;
+      margin: 16px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .toolbar button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      background: var(--orange);
+      color: white;
+      font: inherit;
+      font-weight: 800;
+      padding: 0.55rem 1.1rem;
+      cursor: pointer;
+    }
+    .toolbar button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      margin: 14px auto;
+      padding: 0.22in 0.24in 0.18in;
+      background: var(--paper);
+      box-shadow: 0 12px 36px rgba(26, 39, 68, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .main {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.42fr 0.9fr;
+      gap: 8px;
+    }
+
+    .morning, .night, .play {
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      padding: 7px 8px 8px;
+    }
+    .morning { background: #fff3f1; }
+    .night { background: #eef8fc; }
+    .play {
+      background: #f3fff6;
+      border: 3px solid var(--green);
+      flex: 0 0 2.05in;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      flex: none;
+    }
+
+    .steps {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 6px;
+    }
+    .night-steps {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rules {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+
+    .step, .nstep, .rule {
+      margin: 0;
+      min-height: 0;
+      background: white;
+      border-radius: 12px;
+      padding: 5px 6px 6px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .nstep { flex: 1; }
+
+    .pics {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 2px;
+    }
+    .step img, .nstep img, .rule img {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fffdf8;
+    }
+    .pics img {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fffdf8;
+    }
+
+    .step p, .nstep p, .rule figcaption {
+      margin: 3px 0 0;
+      font-size: 13px;
+      line-height: 1.15;
+      font-weight: 800;
+      flex: none;
+    }
+    .rule figcaption { font-size: 12.5px; }
+
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      margin-right: 3px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: white;
+      font-size: 11px;
+      vertical-align: -1px;
+    }
+    .night .num { background: var(--navy); }
+
+    @page { size: letter; margin: 0.22in; }
+
+    @media print {
+      body { background: white; }
+      .toolbar { display: none !important; }
+      .sheet {
+        width: auto;
+        height: 10.5in;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        overflow: hidden;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>One page.</span>
+    <button type="button" onclick="window.print()">Print</button>
+  </div>
+
+  <article class="sheet">
+    <div class="main">
+      <section class="morning">
+        <h2>Morning</h2>
+        <div class="steps">
+          <div class="step">
+            <img src="skink-care/light.jpg?v=2" alt="Gentle hands putting the lamp on her tank">
+            <p><span class="num">1</span>Turn the light on. Be very gentle. It is very fragile.</p>
+          </div>
+          <div class="step">
+            <img src="skink-care/cricket.jpg?v=2" alt="One cricket in her tank">
+            <p><span class="num">2</span>No crickets in her cage? Put one cricket in.</p>
+          </div>
+          <div class="step">
+            <img src="skink-care/cabbage.jpg?v=2" alt="A small piece of cabbage in the cricket box">
+            <p><span class="num">3</span>Give the crickets a small piece of cabbage in their cage.</p>
+          </div>
+          <div class="step">
+            <div class="pics">
+              <img src="skink-care/water.jpg?v=2" alt="A water dish on dry sand next to the skink">
+              <img src="skink-care/palm.jpg?v=2" alt="The skink resting on an open palm">
+            </div>
+            <p><span class="num">4</span>Make sure she has enough water. You can play with her now.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="night">
+        <h2>When it is dark outside</h2>
+        <div class="night-steps">
+          <div class="nstep">
+            <img src="skink-care/night.jpg?v=2" alt="Adding one cricket at night">
+            <p><span class="num">1</span>Check her cage. No crickets? Add one.</p>
+          </div>
+          <div class="nstep">
+            <img src="skink-care/play-night.jpg?v=2" alt="Playing with her again under a moon">
+            <p><span class="num">2</span>You can play with her one more time.</p>
+          </div>
+          <div class="nstep">
+            <img src="skink-care/light-off.jpg?v=2" alt="Skink back in the tank and the lamp off">
+            <p><span class="num">3</span>Put her back in. Turn the light off. Gentle.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="play">
+      <h2>When you play</h2>
+      <div class="rules">
+        <figure class="rule">
+          <img src="skink-care/palm.jpg?v=2" alt="Hold her on an open palm">
+          <figcaption>Hold her with an open palm.</figcaption>
+        </figure>
+        <figure class="rule">
+          <img src="skink-care/no-tail.jpg?v=2" alt="Do not grab her tail">
+          <figcaption>Do not grab her by the tail.</figcaption>
+        </figure>
+        <figure class="rule">
+          <img src="skink-care/no-ground.jpg?v=2" alt="Do not let her run on the floor">
+          <figcaption>Do not let her run around on the ground.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </article>
+</body>
+</html>
